@@ -95,7 +95,7 @@ class RiwayatKehadiranSiswa extends Page
                 ->label('Cetak')
                 ->icon(Heroicon::OutlinedPrinter)
                 ->color('gray')
-                ->action(fn () => $this->js('window.print()')),
+                ->actionJs('window.print()'),
             Action::make('exportCsv')
                 ->label('Export CSV')
                 ->icon(Heroicon::OutlinedArrowDownTray)
