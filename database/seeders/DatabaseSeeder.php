@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,18 +11,13 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * DummyDataSeeder menyiapkan data dasar (profil sekolah, tahun ajaran, semester,
+     * tingkat, jurusan, dan akun admin) lalu memanggil seluruh seeder lainnya secara
+     * berurutan sesuai ketergantungan datanya.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        $this->call(RolesAndPermissionsSeeder::class);
-        $this->call(TeacherSeeder::class);
-        $this->call(ProfileSeeder::class);
+        $this->call(DummyDataSeeder::class);
     }
 }
