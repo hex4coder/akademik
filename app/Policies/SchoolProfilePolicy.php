@@ -24,7 +24,7 @@ class SchoolProfilePolicy
 
     public function create(AuthUser $authUser): bool
     {
-        return $authUser->can('Create:SchoolProfile');
+        return $authUser->can('Create:SchoolProfile') && ! SchoolProfile::exists();
     }
 
     public function update(AuthUser $authUser, SchoolProfile $schoolProfile): bool
