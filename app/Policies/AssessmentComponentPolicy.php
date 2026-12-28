@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use App\Filament\Resources\OwnTeachingDataScope;
 use App\Models\AssessmentComponent;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
@@ -20,8 +19,7 @@ class AssessmentComponentPolicy
 
     public function view(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('View:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('View:AssessmentComponent');
     }
 
     public function create(AuthUser $authUser): bool
@@ -31,14 +29,12 @@ class AssessmentComponentPolicy
 
     public function update(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('Update:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('Update:AssessmentComponent');
     }
 
     public function delete(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('Delete:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('Delete:AssessmentComponent');
     }
 
     public function deleteAny(AuthUser $authUser): bool
@@ -48,14 +44,12 @@ class AssessmentComponentPolicy
 
     public function restore(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('Restore:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('Restore:AssessmentComponent');
     }
 
     public function forceDelete(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('ForceDelete:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('ForceDelete:AssessmentComponent');
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
@@ -70,8 +64,7 @@ class AssessmentComponentPolicy
 
     public function replicate(AuthUser $authUser, AssessmentComponent $assessmentComponent): bool
     {
-        return $authUser->can('Replicate:AssessmentComponent')
-            && OwnTeachingDataScope::userOwns($authUser, $assessmentComponent, 'teachingAssignment');
+        return $authUser->can('Replicate:AssessmentComponent');
     }
 
     public function reorder(AuthUser $authUser): bool

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use App\Filament\Resources\OwnTeachingDataScope;
 use App\Models\Assignment;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
@@ -20,7 +19,7 @@ class AssignmentPolicy
 
     public function view(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('View:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('View:Assignment');
     }
 
     public function create(AuthUser $authUser): bool
@@ -30,12 +29,12 @@ class AssignmentPolicy
 
     public function update(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('Update:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('Update:Assignment');
     }
 
     public function delete(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('Delete:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('Delete:Assignment');
     }
 
     public function deleteAny(AuthUser $authUser): bool
@@ -45,12 +44,12 @@ class AssignmentPolicy
 
     public function restore(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('Restore:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('Restore:Assignment');
     }
 
     public function forceDelete(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('ForceDelete:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('ForceDelete:Assignment');
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
@@ -65,7 +64,7 @@ class AssignmentPolicy
 
     public function replicate(AuthUser $authUser, Assignment $assignment): bool
     {
-        return $authUser->can('Replicate:Assignment') && OwnTeachingDataScope::userOwns($authUser, $assignment, 'teachingAssignment');
+        return $authUser->can('Replicate:Assignment');
     }
 
     public function reorder(AuthUser $authUser): bool
