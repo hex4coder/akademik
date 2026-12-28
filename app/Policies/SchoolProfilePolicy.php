@@ -37,6 +37,11 @@ class SchoolProfilePolicy
         return $authUser->can('Delete:SchoolProfile');
     }
 
+    public function deleteAny(AuthUser $authUser): bool
+    {
+        return $authUser->can('DeleteAny:SchoolProfile');
+    }
+
     public function restore(AuthUser $authUser, SchoolProfile $schoolProfile): bool
     {
         return $authUser->can('Restore:SchoolProfile');
@@ -45,5 +50,25 @@ class SchoolProfilePolicy
     public function forceDelete(AuthUser $authUser, SchoolProfile $schoolProfile): bool
     {
         return $authUser->can('ForceDelete:SchoolProfile');
+    }
+
+    public function forceDeleteAny(AuthUser $authUser): bool
+    {
+        return $authUser->can('ForceDeleteAny:SchoolProfile');
+    }
+
+    public function restoreAny(AuthUser $authUser): bool
+    {
+        return $authUser->can('RestoreAny:SchoolProfile');
+    }
+
+    public function replicate(AuthUser $authUser, SchoolProfile $schoolProfile): bool
+    {
+        return $authUser->can('Replicate:SchoolProfile');
+    }
+
+    public function reorder(AuthUser $authUser): bool
+    {
+        return $authUser->can('Reorder:SchoolProfile');
     }
 }
