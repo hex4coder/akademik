@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\SchoolClasses\Pages;
 
+use App\Filament\Actions\ResetDataAction;
+use App\Filament\Imports\SchoolClassImporter;
 use App\Filament\Resources\SchoolClasses\SchoolClassResource;
-use App\Models\AcademicYear;
 use Filament\Actions\CreateAction;
+use Filament\Actions\ImportAction;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Schemas\Components\Tabs\Tab;
-use Illuminate\Database\Eloquent\Builder;
 
 class ListSchoolClasses extends ListRecords
 {
@@ -16,28 +16,13 @@ class ListSchoolClasses extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            ResetDataAction::make()
+                ->authorize('deleteAny', static::$resource::getModel()),
+            ImportAction::make()
+                ->importer(SchoolClassImporter::class)
+                ->label('Import Kelas')
+                ->visible(fn (): bool => auth()->user()?->can('Create:SchoolClass') ?? false),
             CreateAction::make(),
-        ];
-    }
-
-    /**
-     * @return array<string, Tab>
-     */
-    public function getTabs(): array
-    {
-        $activeYear = AcademicYear::active();
-
-        if (! $activeYear) {
-            return [
-                'all' => Tab::make('Semua Tahun Ajaran'),
-            ];
-        }
-
-        return [
-            'active_year' => Tab::make("Tahun Ajaran Aktif — {$activeYear->name}")
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query
-                    ->where('academic_year_id', $activeYear->id)),
-            'all' => Tab::make('Semua Tahun Ajaran'),
         ];
     }
 }

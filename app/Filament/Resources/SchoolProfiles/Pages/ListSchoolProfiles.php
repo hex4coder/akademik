@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\SchoolProfiles\Pages;
 
+use App\Filament\Actions\ResetDataAction;
 use App\Filament\Resources\SchoolProfiles\SchoolProfileResource;
+use App\Models\SchoolProfile;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
@@ -13,7 +15,10 @@ class ListSchoolProfiles extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            ResetDataAction::make()
+                ->authorize('deleteAny', static::$resource::getModel()),
+            CreateAction::make()
+                ->visible(fn (): bool => ! SchoolProfile::exists()),
         ];
     }
 }

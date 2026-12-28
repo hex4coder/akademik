@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\GradeLevels\Pages;
 
+use App\Filament\Actions\ResetDataAction;
 use App\Filament\Imports\GradeLevelImporter;
 use App\Filament\Resources\GradeLevels\GradeLevelResource;
 use Filament\Actions\CreateAction;
@@ -15,6 +16,8 @@ class ListGradeLevels extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            ResetDataAction::make()
+                ->authorize('deleteAny', static::$resource::getModel()),
             ImportAction::make()
                 ->importer(GradeLevelImporter::class)
                 ->label('Import Tingkat Kelas')
