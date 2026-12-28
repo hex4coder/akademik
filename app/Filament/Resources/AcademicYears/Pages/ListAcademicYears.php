@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AcademicYears\Pages;
 
+use App\Filament\Actions\GenerateAcademicCalendarAction;
 use App\Filament\Actions\ResetDataAction;
 use App\Filament\Resources\AcademicYears\AcademicYearResource;
 use Filament\Actions\CreateAction;
@@ -16,6 +17,8 @@ class ListAcademicYears extends ListRecords
         return [
             ResetDataAction::make()
                 ->authorize('deleteAny', static::$resource::getModel()),
+            GenerateAcademicCalendarAction::make()
+                ->authorize('create', static::$resource::getModel()),
             CreateAction::make(),
         ];
     }
