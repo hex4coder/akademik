@@ -31,7 +31,7 @@ class GenerateSubjectsAction extends Action
 
         $this->modalHeading('Generate mata pelajaran');
 
-        $this->modalDescription('Membuat mapel umum serta mapel kejuruan untuk setiap jurusan: DDPK di tingkat X dan MKK, MP, KIK di tingkat XI & XII. Data yang sudah ada tidak akan diduplikasi.');
+        $this->modalDescription('Membuat mapel umum serta mapel kejuruan untuk setiap jurusan: DDPK di tingkat X dan MKK, MP, KIK di tingkat XI & XII. Tingkat kelas dan jurusan akan digenerate terlebih dahulu bila belum ada. Data yang sudah ada tidak akan diduplikasi.');
 
         $this->modalSubmitActionLabel('Generate');
 

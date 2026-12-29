@@ -22,6 +22,9 @@ class SubjectSeeder extends Seeder
      */
     public static function generate(): void
     {
+        GradeLevelSeeder::generate();
+        MajorSeeder::generate();
+
         $gradeIds = GradeLevel::whereIn('name', ['X', 'XI', 'XII'])->pluck('id', 'name');
 
         self::migrateLegacyVocationalSubjects();

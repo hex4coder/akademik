@@ -12,6 +12,14 @@ class MajorSeeder extends Seeder
      */
     public function run(): void
     {
-        GenerateMajorsAction::generate();
+        self::generate();
+    }
+
+    /**
+     * @return int Jumlah jurusan baru yang dibuat.
+     */
+    public static function generate(): int
+    {
+        return GenerateMajorsAction::generate();
     }
 }
