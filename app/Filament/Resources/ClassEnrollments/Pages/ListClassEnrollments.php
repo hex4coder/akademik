@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\ClassEnrollments\Pages;
 
+use App\Filament\Resources\ActivePeriodTabs;
 use App\Filament\Resources\ClassEnrollments\ClassEnrollmentResource;
-use App\Models\AcademicYear;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -25,7 +25,7 @@ class ListClassEnrollments extends ListRecords
      */
     public function getTabs(): array
     {
-        $activeYear = AcademicYear::active();
+        $activeYear = ActivePeriodTabs::activeAcademicYear();
 
         if (! $activeYear) {
             return [
@@ -35,15 +35,12 @@ class ListClassEnrollments extends ListRecords
 
         return [
             'active_year' => Tab::make("Tahun Ajaran Aktif — {$activeYear->name}")
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query
-                    ->where('academic_year_id', $activeYear->id)),
+                ->modifyQueryUsing(fn (Builder $query): Builder => ActivePeriodTabs::scopeToAcademicYearColumn($query, $activeYear)),
             'active' => Tab::make('Penempatan Aktif')
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query
-                    ->where('academic_year_id', $activeYear->id)
+                ->modifyQueryUsing(fn (Builder $query): Builder => ActivePeriodTabs::scopeToAcademicYearColumn($query, $activeYear)
                     ->where('status', 'active')),
             'inactive' => Tab::make('Riwayat Nonaktif')
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query
-                    ->where('academic_year_id', $activeYear->id)
+                ->modifyQueryUsing(fn (Builder $query): Builder => ActivePeriodTabs::scopeToAcademicYearColumn($query, $activeYear)
                     ->where('status', '!=', 'active')),
             'all' => Tab::make('Semua Tahun Ajaran'),
         ];

@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\Attendances\Pages;
 
+use App\Filament\Resources\ActivePeriodTabs;
 use App\Filament\Resources\Attendances\AttendanceResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
 
 class ListAttendances extends ListRecords
 {
@@ -15,5 +17,13 @@ class ListAttendances extends ListRecords
         return [
             CreateAction::make(),
         ];
+    }
+
+    /**
+     * @return array<string, Tab>
+     */
+    public function getTabs(): array
+    {
+        return ActivePeriodTabs::forSemester('attendanceSession.schedule.teachingAssignment.semester');
     }
 }
