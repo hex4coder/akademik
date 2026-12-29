@@ -14,9 +14,17 @@ class SubjectSeeder extends Seeder
      */
     public function run(): void
     {
+        self::generate();
+    }
+
+    /**
+     * Isi mapel umum dan mapel kejuruan (DDPK X, MKK/MP/KIK XI-XII) untuk setiap jurusan.
+     */
+    public static function generate(): void
+    {
         $gradeIds = GradeLevel::whereIn('name', ['X', 'XI', 'XII'])->pluck('id', 'name');
 
-        $this->migrateLegacyVocationalSubjects();
+        self::migrateLegacyVocationalSubjects();
 
         $generalSubjects = [
             ['MTK', 'Matematika', null],
@@ -78,7 +86,7 @@ class SubjectSeeder extends Seeder
     /**
      * Ubah kode mapel dasar lama ke format DDPK tanpa memutus relasi penugasan mengajar.
      */
-    private function migrateLegacyVocationalSubjects(): void
+    private static function migrateLegacyVocationalSubjects(): void
     {
         $legacyCodes = [
             'DKV01' => 'DDPK-DKV-X',

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Subjects\Pages;
 
+use App\Filament\Actions\GenerateSubjectsAction;
 use App\Filament\Actions\ResetDataAction;
 use App\Filament\Imports\SubjectImporter;
 use App\Filament\Resources\Subjects\SubjectResource;
@@ -18,6 +19,8 @@ class ListSubjects extends ListRecords
         return [
             ResetDataAction::make()
                 ->authorize('deleteAny', static::$resource::getModel()),
+            GenerateSubjectsAction::make()
+                ->authorize('create', static::$resource::getModel()),
             ImportAction::make()
                 ->importer(SubjectImporter::class)
                 ->label('Import Mata Pelajaran')
