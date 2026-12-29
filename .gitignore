@@ -14,6 +14,8 @@
 /.zed
 /.direnv
 /auth.json
+/signal-desktop-keyring.gpg
+/signal-desktop.sources
 /node_modules
 /public/build
 /public/css/filament
