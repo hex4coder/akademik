@@ -173,7 +173,7 @@ class TeachingAssignmentTest extends TestCase
 
         $ardan = Teacher::where('nip', '199603142022211001')->firstOrFail();
         $uni = Teacher::where('nip', '199304202024212048')->firstOrFail();
-        $dasarTjkt = Subject::where('code', 'TJKT01')->firstOrFail();
+        $dasarTjkt = Subject::where('code', 'DDPK-TJKT-X')->firstOrFail();
         $mkkTjktXi = Subject::where('code', 'MKK-TJKT-XI')->firstOrFail();
         $firstClass = SchoolClass::where('name', 'X TJKT 1')->firstOrFail();
         $secondClass = SchoolClass::where('name', 'XI TJKT 1')->firstOrFail();
