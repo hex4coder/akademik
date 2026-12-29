@@ -56,7 +56,7 @@ class SubjectTest extends TestCase
         $this->seed(SubjectSeeder::class);
         $this->seed(SubjectSeeder::class);
 
-        $this->assertSame(28, Subject::count());
+        $this->assertSame(56, Subject::count());
 
         $this->assertNull(Subject::where('code', 'MTK')->first()->grade_level_id);
         $this->assertSame($gradeX->id, Subject::where('code', 'INF')->first()->grade_level_id);
@@ -70,6 +70,18 @@ class SubjectTest extends TestCase
         $this->assertSame($gradeXII->id, $kikMplbXii->grade_level_id);
         $this->assertSame($majorMplb->id, $kikMplbXii->major_id);
         $this->assertSame('Mapel Kreatifitas, Inovasi dan Kewirausahaan', $kikMplbXii->name);
+    }
+
+    public function test_seeder_mengenerate_tingkat_kelas_dan_jurusan_bila_belum_ada(): void
+    {
+        $this->assertDatabaseCount('grade_levels', 0);
+        $this->assertDatabaseCount('majors', 0);
+
+        $this->seed(SubjectSeeder::class);
+
+        $this->assertDatabaseCount('grade_levels', 3);
+        $this->assertDatabaseCount('majors', 7);
+        $this->assertDatabaseCount('subjects', 56);
     }
 
     public function test_seeder_mengisi_ddpk_x_dan_mkk_mp_kik_xi_xii_untuk_setiap_jurusan(): void

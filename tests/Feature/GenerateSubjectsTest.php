@@ -64,6 +64,24 @@ class GenerateSubjectsTest extends TestCase
         ]);
     }
 
+    public function test_generate_mapel_mengenerate_tingkat_kelas_dan_jurusan_bila_belum_ada(): void
+    {
+        $admin = $this->makeUserWithRole('admin', [
+            'ViewAny:Subject',
+            'Create:Subject',
+        ]);
+
+        $this->actingAs($admin);
+
+        Livewire::test(ListSubjects::class)
+            ->callAction('generateSubjects')
+            ->assertNotified();
+
+        $this->assertDatabaseCount('grade_levels', 3);
+        $this->assertDatabaseCount('majors', 7);
+        $this->assertDatabaseCount('subjects', 56);
+    }
+
     public function test_generate_mapel_tidak_menduplikasi_data_yang_sudah_ada(): void
     {
         foreach (['X', 'XI', 'XII'] as $gradeName) {
