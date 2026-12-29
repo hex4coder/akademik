@@ -7,7 +7,6 @@ use App\Models\GradeLevel;
 use App\Models\Major;
 use App\Models\SchoolProfile;
 use App\Models\Semester;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DummyDataSeeder extends Seeder
@@ -62,15 +61,8 @@ class DummyDataSeeder extends Seeder
             Major::firstOrCreate(['code' => $code], ['name' => $name]);
         }
 
-        User::firstOrCreate(
-            ['email' => 'admin@example.com'],
-            [
-                'name' => 'Administrator',
-                'password' => '123',
-            ]
-        );
-
         $this->call([
+            UserSeeder::class,
             RolesAndPermissionsSeeder::class,
             TeacherSeeder::class,
             ProfileSeeder::class,
