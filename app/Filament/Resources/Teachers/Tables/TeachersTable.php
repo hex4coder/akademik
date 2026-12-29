@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Teachers\Tables;
 
+use App\Filament\Actions\DeleteTeacherAction;
+use App\Filament\Actions\DeleteTeacherBulkAction;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -34,10 +35,11 @@ class TeachersTable
             ->defaultSort('name')
             ->recordActions([
                 EditAction::make(),
+                DeleteTeacherAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteTeacherBulkAction::make(),
                 ]),
             ]);
     }

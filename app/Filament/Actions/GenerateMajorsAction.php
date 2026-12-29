@@ -37,20 +37,7 @@ class GenerateMajorsAction extends Action
         $this->modalSubmitActionLabel('Generate');
 
         $this->action(function (): void {
-            $created = 0;
-
-            DB::transaction(function () use (&$created): void {
-                foreach ($this->defaultMajors() as $major) {
-                    $record = Major::query()->firstOrCreate(
-                        ['code' => $major['code']],
-                        ['name' => $major['name']],
-                    );
-
-                    if ($record->wasRecentlyCreated) {
-                        $created++;
-                    }
-                }
-            });
+            $created = self::generate();
 
             Notification::make()
                 ->success()
@@ -60,10 +47,30 @@ class GenerateMajorsAction extends Action
         });
     }
 
+    public static function generate(): int
+    {
+        $created = 0;
+
+        DB::transaction(function () use (&$created): void {
+            foreach (self::defaultMajors() as $major) {
+                $record = Major::query()->firstOrCreate(
+                    ['code' => $major['code']],
+                    ['name' => $major['name']],
+                );
+
+                if ($record->wasRecentlyCreated) {
+                    $created++;
+                }
+            }
+        });
+
+        return $created;
+    }
+
     /**
      * @return list<array{code: string, name: string}>
      */
-    private function defaultMajors(): array
+    private static function defaultMajors(): array
     {
         return [
             ['code' => 'TO', 'name' => 'Teknik Otomotif'],
