@@ -15,45 +15,53 @@ class SubjectSeeder extends Seeder
     public function run(): void
     {
         $gradeIds = GradeLevel::whereIn('name', ['X', 'XI', 'XII'])->pluck('id', 'name');
-        $majorIds = Major::whereIn('code', ['DKV', 'TJKT', 'MPLB'])->pluck('id', 'code');
 
-        $subjects = [
-            ['MTK', 'Matematika', null, null],
-            ['BIN', 'Bahasa Indonesia', null, null],
-            ['BING', 'Bahasa Inggris', null, null],
-            ['PPKN', 'Pendidikan Pancasila dan Kewarganegaraan', null, null],
-            ['PJOK', 'Pendidikan Jasmani, Olahraga, dan Kesehatan', null, null],
-            ['SENI', 'Seni Budaya', null, null],
-            ['INF', 'Informatika', 'X', null],
-            ['DKV01', 'Dasar Desain Grafis', 'X', 'DKV'],
-            ['TJKT01', 'Dasar Teknik Komputer dan Jaringan', 'X', 'TJKT'],
-            ['MPLB01', 'Dasar Manajemen Perkantoran', 'X', 'MPLB'],
+        $this->migrateLegacyVocationalSubjects();
+
+        $generalSubjects = [
+            ['MTK', 'Matematika', null],
+            ['BIN', 'Bahasa Indonesia', null],
+            ['BING', 'Bahasa Inggris', null],
+            ['PPKN', 'Pendidikan Pancasila dan Kewarganegaraan', null],
+            ['PJOK', 'Pendidikan Jasmani, Olahraga, dan Kesehatan', null],
+            ['SENI', 'Seni Budaya', null],
+            ['INF', 'Informatika', 'X'],
         ];
 
-        foreach ($subjects as [$code, $name, $gradeName, $majorCode]) {
-            $subject = Subject::firstOrCreate(
+        foreach ($generalSubjects as [$code, $name, $gradeName]) {
+            Subject::firstOrCreate(
                 ['code' => $code],
                 [
                     'name' => $name,
                     'grade_level_id' => $gradeName ? ($gradeIds[$gradeName] ?? null) : null,
-                    'major_id' => $majorCode ? ($majorIds[$majorCode] ?? null) : null,
+                    'major_id' => null,
                 ]
             );
-
-            if ($gradeName && $majorCode) {
-                $subject->update(['grade_level_id' => $gradeIds[$gradeName]]);
-            }
         }
 
-        $kejuruanNames = [
-            'MP' => 'Mapel Pilihan Kejuruan',
-            'MKK' => 'Mapel Konsentrasi Keahlian',
-            'KIK' => 'Mapel Kreatifitas, Inovasi dan Kewirausahaan',
+        if (! $gradeIds->has(['X', 'XI', 'XII'])) {
+            return;
+        }
+
+        $kejuruanByGrade = [
+            'X' => [
+                'DDPK' => 'Dasar-dasar Program Keahlian',
+            ],
+            'XI' => [
+                'MP' => 'Mapel Pilihan Kejuruan',
+                'MKK' => 'Mapel Konsentrasi Keahlian',
+                'KIK' => 'Mapel Kreatifitas, Inovasi dan Kewirausahaan',
+            ],
+            'XII' => [
+                'MP' => 'Mapel Pilihan Kejuruan',
+                'MKK' => 'Mapel Konsentrasi Keahlian',
+                'KIK' => 'Mapel Kreatifitas, Inovasi dan Kewirausahaan',
+            ],
         ];
 
-        foreach ($majorIds as $majorCode => $majorId) {
-            foreach (['XI', 'XII'] as $gradeName) {
-                foreach ($kejuruanNames as $kind => $name) {
+        foreach (Major::query()->pluck('id', 'code') as $majorCode => $majorId) {
+            foreach ($kejuruanByGrade as $gradeName => $subjectKinds) {
+                foreach ($subjectKinds as $kind => $name) {
                     Subject::firstOrCreate(
                         ['code' => "{$kind}-{$majorCode}-{$gradeName}"],
                         [
@@ -64,6 +72,31 @@ class SubjectSeeder extends Seeder
                     );
                 }
             }
+        }
+    }
+
+    /**
+     * Ubah kode mapel dasar lama ke format DDPK tanpa memutus relasi penugasan mengajar.
+     */
+    private function migrateLegacyVocationalSubjects(): void
+    {
+        $legacyCodes = [
+            'DKV01' => 'DDPK-DKV-X',
+            'TJKT01' => 'DDPK-TJKT-X',
+            'MPLB01' => 'DDPK-MPLB-X',
+        ];
+
+        foreach ($legacyCodes as $oldCode => $newCode) {
+            $legacy = Subject::query()->where('code', $oldCode)->first();
+
+            if (! $legacy || Subject::query()->where('code', $newCode)->exists()) {
+                continue;
+            }
+
+            $legacy->update([
+                'code' => $newCode,
+                'name' => 'Dasar-dasar Program Keahlian',
+            ]);
         }
     }
 }
