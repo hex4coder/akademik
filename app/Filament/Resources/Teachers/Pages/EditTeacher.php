@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\Teachers\Pages;
 
+use App\Filament\Actions\DeleteTeacherAction;
 use App\Filament\Resources\Teachers\TeacherResource;
 use App\Models\User;
-use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +17,7 @@ class EditTeacher extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteTeacherAction::make(),
         ];
     }
 
