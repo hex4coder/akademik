@@ -9,7 +9,7 @@ use Spatie\Permission\Models\Role;
 class UserSeeder extends Seeder
 {
     /**
-     * Seed akun administrator beserta perannya.
+     * Seed akun administrator beserta akun guru dan perannya.
      */
     public function run(): void
     {
@@ -27,5 +27,7 @@ class UserSeeder extends Seeder
         );
 
         $admin->assignRole($adminRole);
+
+        $this->call(TeacherSeeder::class);
     }
 }
