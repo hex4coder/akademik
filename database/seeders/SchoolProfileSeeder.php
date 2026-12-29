@@ -12,6 +12,14 @@ class SchoolProfileSeeder extends Seeder
      */
     public function run(): void
     {
+        self::generate();
+    }
+
+    /**
+     * Isi atau perbarui profil sekolah dengan data resmi tanpa menduplikasi baris.
+     */
+    public static function generate(): void
+    {
         $data = [
             'name' => 'UPTD SMKN Campalagian',
             'address' => 'Jl. Poros Tenggelang, Kec. Luyo, Kab. Polewali Mandar, Sulawesi Barat 91353',
@@ -20,14 +28,15 @@ class SchoolProfileSeeder extends Seeder
             'website' => 'https://www.smkncampalagian.sch.id',
         ];
 
-        $legacyDummy = SchoolProfile::query()->where('npsn', '20260001')->first();
+        $profile = SchoolProfile::query()->where('npsn', '40600658')->first()
+            ?? SchoolProfile::query()->where('npsn', '20260001')->first();
 
-        if ($legacyDummy) {
-            $legacyDummy->update(['npsn' => '40600658', ...$data]);
+        if ($profile) {
+            $profile->update(['npsn' => '40600658', ...$data]);
 
             return;
         }
 
-        SchoolProfile::firstOrCreate(['npsn' => '40600658'], $data);
+        SchoolProfile::query()->create(['npsn' => '40600658', ...$data]);
     }
 }

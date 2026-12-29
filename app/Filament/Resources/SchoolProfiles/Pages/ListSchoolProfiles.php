@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SchoolProfiles\Pages;
 
+use App\Filament\Actions\GenerateSchoolProfileAction;
 use App\Filament\Actions\ResetDataAction;
 use App\Filament\Resources\SchoolProfiles\SchoolProfileResource;
 use App\Models\SchoolProfile;
@@ -17,6 +18,8 @@ class ListSchoolProfiles extends ListRecords
         return [
             ResetDataAction::make()
                 ->authorize('deleteAny', static::$resource::getModel()),
+            GenerateSchoolProfileAction::make()
+                ->authorize(fn (): bool => auth()->user()?->can('Create:SchoolProfile') ?? false),
             CreateAction::make()
                 ->visible(fn (): bool => ! SchoolProfile::exists()),
         ];
