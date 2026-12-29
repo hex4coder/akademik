@@ -16,7 +16,7 @@ class ScheduleSeeder extends Seeder
         $blueprints = [
             ['INF', 'X TJKT 1', 'Senin', '07:30:00', '09:00:00', 'R. 101'],
             ['MTK', 'X TJKT 1', 'Senin', '09:15:00', '10:45:00', 'R. 101'],
-            ['TJKT01', 'X TJKT 1', 'Selasa', '07:30:00', '10:00:00', 'Lab. TJKT'],
+            ['DDPK-TJKT-X', 'X TJKT 1', 'Selasa', '07:30:00', '10:00:00', 'Lab. TJKT'],
             ['BIN', 'XI TJKT 1', 'Rabu', '07:30:00', '09:00:00', 'R. 201'],
             ['MKK-TJKT-XI', 'XI TJKT 1', 'Rabu', '09:15:00', '11:45:00', 'Lab. TJKT'],
         ];

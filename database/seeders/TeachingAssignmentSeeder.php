@@ -37,7 +37,7 @@ class TeachingAssignmentSeeder extends Seeder
         $ardan = $teachers->get('199603142022211001');
 
         // Dasar kejuruan hanya berlaku untuk kelas X, jadi penugasan lama di kelas XI dihapus.
-        $dasarTjkt = Subject::where('code', 'TJKT01')->first();
+        $dasarTjkt = Subject::where('code', 'DDPK-TJKT-X')->first();
 
         if ($ardan && $dasarTjkt) {
             TeachingAssignment::where('teacher_id', $ardan->id)
@@ -50,7 +50,7 @@ class TeachingAssignmentSeeder extends Seeder
             ['199603142022211001', 'INF', $firstClass],
             ['199603142022211001', 'MTK', $firstClass],
             ['199603142022211001', 'MKK-TJKT-XI', $secondClass],
-            ['199304202024212048', 'TJKT01', $firstClass],
+            ['199304202024212048', 'DDPK-TJKT-X', $firstClass],
         ];
 
         foreach ($blueprints as [$teacherNip, $subjectCode, $schoolClass]) {

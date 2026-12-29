@@ -2,18 +2,14 @@
 
 namespace Database\Seeders;
 
-use App\Models\GradeLevel;
 use Illuminate\Database\Seeder;
 
 class DummyDataSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['X', 'XI', 'XII'] as $gradeName) {
-            GradeLevel::firstOrCreate(['name' => $gradeName]);
-        }
-
         $this->call([
+            GradeLevelSeeder::class,
             SchoolProfileSeeder::class,
             AcademicCalendarSeeder::class,
             MajorSeeder::class,
