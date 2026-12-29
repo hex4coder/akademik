@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\TeachingAssignments\Pages;
 
+use App\Filament\Resources\ActivePeriodTabs;
 use App\Filament\Resources\TeachingAssignments\TeachingAssignmentResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
 
 class ListTeachingAssignments extends ListRecords
 {
@@ -15,5 +17,13 @@ class ListTeachingAssignments extends ListRecords
         return [
             CreateAction::make(),
         ];
+    }
+
+    /**
+     * @return array<string, Tab>
+     */
+    public function getTabs(): array
+    {
+        return ActivePeriodTabs::forSemester('semester');
     }
 }

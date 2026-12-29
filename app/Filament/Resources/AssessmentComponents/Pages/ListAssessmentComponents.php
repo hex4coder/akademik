@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AssessmentComponents\Pages;
 
+use App\Filament\Resources\ActivePeriodTabs;
 use App\Filament\Resources\AssessmentComponents\AssessmentComponentResource;
 use App\Filament\Resources\OwnTeachingDataScope;
 use App\Models\Subject;
@@ -26,22 +27,26 @@ class ListAssessmentComponents extends ListRecords
      */
     public function getTabs(): array
     {
+        $activeSemester = ActivePeriodTabs::activeSemester();
+        $tabs = ActivePeriodTabs::forSemester('teachingAssignment.semester');
+
         $subjects = OwnTeachingDataScope::apply(Subject::query(), 'teachingAssignments')
             ->whereHas('teachingAssignments.assessmentComponents')
             ->orderBy('name')
             ->get();
 
-        $tabs = [
-            'all' => Tab::make('Semua Mapel'),
-        ];
-
         foreach ($subjects as $subject) {
             $tabs['subject_'.$subject->id] = Tab::make($subject->code ?? $subject->name)
-                ->modifyQueryUsing(fn (Builder $query): Builder => $query
-                    ->whereHas(
+                ->modifyQueryUsing(function (Builder $query) use ($subject, $activeSemester): Builder {
+                    $query->whereHas(
                         'teachingAssignment',
                         fn (Builder $query): Builder => $query->where('subject_id', $subject->id)
-                    ));
+                    );
+
+                    return $activeSemester
+                        ? ActivePeriodTabs::scopeToSemester($query, 'teachingAssignment.semester', $activeSemester)
+                        : $query;
+                });
         }
 
         return $tabs;
